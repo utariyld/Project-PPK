@@ -8,9 +8,9 @@ spring:
     name: ukm-ksr-logistics-management
   
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ukm_ksr_logistics}
-    driver-class-name: org.postgresql.Driver
-    username: ${DATABASE_USERNAME:postgres}
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/ukm_ksr_logistics?useSSL=false&allowPublicKeyRetrieval=true}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DATABASE_USERNAME:root}
     password: ${DATABASE_PASSWORD:password}
   
   jpa:
@@ -20,7 +20,7 @@ spring:
     properties:
       hibernate:
         format_sql: false
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+        dialect: org.hibernate.dialect.MySQLDialect
   
   security:
     user:

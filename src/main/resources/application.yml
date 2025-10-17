@@ -8,15 +8,10 @@ spring:
     name: ukm-ksr-logistics-management
   
   datasource:
-    url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.Driver
-    username: sa
+    url: jdbc:mysql://localhost:3306/ukm_ksr_logistics_dev?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
     password: password
-  
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
   
   jpa:
     hibernate:
@@ -25,7 +20,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.H2Dialect
+        dialect: org.hibernate.dialect.MySQLDialect
   
   security:
     user:

@@ -1,30 +1,32 @@
 version: '3.8'
 
 services:
-  postgres:
-    image: postgres:15-alpine
-    container_name: ukm-ksr-postgres
+  mysql:
+    image: mysql:8.0
+    container_name: ukm-ksr-mysql
     environment:
-      POSTGRES_DB: ukm_ksr_logistics
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
+      MYSQL_DATABASE: ukm_ksr_logistics
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_USER: ukm_ksr_user
+      MYSQL_PASSWORD: password
     ports:
-      - "5432:5432"
+      - "3306:3306"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - mysql_data:/var/lib/mysql
       - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
     networks:
       - ukm-ksr-network
+    command: --default-authentication-plugin=mysql_native_password
 
   app:
     build: .
     container_name: ukm-ksr-app
     depends_on:
-      - postgres
+      - mysql
     environment:
       SPRING_PROFILES_ACTIVE: prod
-      DATABASE_URL: jdbc:postgresql://postgres:5432/ukm_ksr_logistics
-      DATABASE_USERNAME: postgres
+      DATABASE_URL: jdbc:mysql://mysql:3306/ukm_ksr_logistics?useSSL=false&allowPublicKeyRetrieval=true
+      DATABASE_USERNAME: root
       DATABASE_PASSWORD: password
       JWT_SECRET: ukm-ksr-logistics-production-secret-key-2024-change-this-in-production
     ports:
@@ -35,7 +37,7 @@ services:
       - app_logs:/app/logs
 
 volumes:
-  postgres_data:
+  mysql_data:
   app_logs:
 
 networks:
